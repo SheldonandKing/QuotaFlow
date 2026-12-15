@@ -1,0 +1,25 @@
+[package]
+name = "quotaflow"
+version = "1.0.0"
+description = "QuotaFlow - Local-first AI quota reset countdown desktop app"
+authors = ["QuotaFlow Contributors"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "quotaflow_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "protocol-asset", "image-png", "image-ico"] }
+tauri-plugin-notification = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"

@@ -1,0 +1,33 @@
+{
+  "name": "quotaflow",
+  "version": "1.0.0",
+  "description": "QuotaFlow（额度时钟）— 面向多 AI 平台的本地额度重置时间管理应用",
+  "private": true,
+  "scripts": {
+    "start": "start \"\" index.html",
+    "test": "node tests/run-tests.mjs",
+    "lint": "node --check src/desktop.js && node --check src/app.js && node --check src/scan.js",
+    "pack:ocr": "node scripts/pack-ocr.mjs",
+    "prepare:dist": "node scripts/prepare-dist.mjs",
+    "dev:web": "node scripts/dev-server.mjs",
+    "build": "npm run lint && npm test",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "keywords": [
+    "ai-quota",
+    "countdown",
+    "local-first",
+    "windows-11"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "tesseract.js": "^6.0.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

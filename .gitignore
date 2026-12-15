@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Generated offline OCR assets (~10 MB, deterministically rebuilt from package-lock.json via `npm run pack:ocr`)
+vendor/
+
+# Logs & temp files
+*.log
+*.tmp
+npm-debug.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

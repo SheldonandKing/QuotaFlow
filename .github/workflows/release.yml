@@ -1,0 +1,69 @@
+name: Release QuotaFlow
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-tauri:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            args: ""
+          - platform: macos-latest
+            args: "--target universal-apple-darwin"
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Verify lint and unit tests
+        run: npm run build
+
+      - name: Prepare frontend dist and offline OCR bundle
+        run: npm run prepare:dist
+
+      - name: Build Tauri app and publish release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: "v__VERSION__"
+          releaseName: "QuotaFlow v__VERSION__"
+          releaseBody: |
+            ## QuotaFlow Desktop Release
+
+            - Windows: 下载 `.exe` (NSIS 安装包) 或 `.msi` (Windows Installer)
+            - macOS: 下载 `.dmg` (Universal Apple Silicon + Intel)
+
+            > 首次启动或从网页版迁移，可在「设置与备份」中合并导入旧版 `.json` 备份文件。
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}
